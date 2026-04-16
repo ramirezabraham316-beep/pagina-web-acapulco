@@ -1,48 +1,71 @@
+/* Configuración para el Hero Overlay */
 .hero-overlay {
     background: linear-gradient(to right, rgba(45, 55, 72, 0.9) 0%, rgba(45, 55, 72, 0.4) 100%);
 }
 
+/* Insignia en el Hero */
 .badge {
     display: inline-block;
-    padding: 0.25rem 0.75rem;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.35rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 9999px;
     color: white;
-    font-size: 0.8rem;
-    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(4px);
+}
+
+/* Campos de Formulario */
+.label-form {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #4A5568;
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.05em;
 }
 
 .input-field {
     width: 100%;
-    padding: 0.75rem;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #F7FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.75rem;
     outline: none;
+    font-size: 0.95rem;
+    transition: all 0.2s;
 }
 
 .input-field:focus {
     border-color: #3a815a;
-    box-shadow: 0 0 0 2px rgba(58, 129, 90, 0.2);
+    box-shadow: 0 0 0 3px rgba(58, 129, 90, 0.1);
+    background: white;
 }
 
+/* Botón de Enviar */
 .btn-submit {
     width: 100%;
-    padding: 1rem;
-    background: #cbd5e1;
-    color: #64748b;
-    font-weight: bold;
-    border-radius: 0.75rem;
+    padding: 1.25rem;
+    background: #CBD5E0;
+    color: #718096;
+    font-weight: 800;
+    border-radius: 1rem;
     transition: all 0.3s;
+    margin-top: 1rem;
+    border: none;
 }
 
 .btn-submit-active {
     background: #2D3748 !important;
     color: white !important;
     cursor: pointer !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
 }
 
 .btn-submit-active:hover {
     background: #DD6B20 !important;
+    transform: translateY(-2px);
 }

@@ -4,65 +4,148 @@ html(lang="es" class="scroll-smooth")
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title Benito Juárez - Acciones por Acapulco
+    
+    //- FAVICON
+    link(rel="icon", type="image/png", href="/images/favicon.png")
+    
+    //- Scripts de Estilo
     script(src="https://cdn.tailwindcss.com")
     script(src="https://unpkg.com/lucide@latest")
     link(rel="stylesheet", href="/css/style.css")
     script.
-      tailwind.config = { theme: { extend: { colors: { 'brand-dark': '#2D3748', 'brand-accent': '#3a815a', 'brand-warm': '#DD6B20' }}}}
+      tailwind.config = { 
+        theme: { 
+          extend: { 
+            colors: { 
+              'brand-dark': '#2D3748', 
+              'brand-accent': '#3a815a', 
+              'brand-warm': '#DD6B20',
+              'brand-light': '#F7FAFC'
+            }
+          }
+        }
+      }
 
-  body.text-brand-dark.antialiased
-    nav.fixed.w-full.z-50.bg-white_90.backdrop-blur-md.border-b.py-4
+  body.text-brand-dark.antialiased.bg-white
+    //- NAVEGACIÓN
+    nav.fixed.w-full.z-50.bg-white.backdrop-blur-md.border-b.py-4
       div.container.mx-auto.px-6.flex.justify-between.items-center
         span.font-bold.text-2xl Benito #[span.font-light.text-brand-warm Juárez]
-        div.hidden.md_flex.space-x-8.text-sm.font-medium
-          a(href="#conoceme" class="hover:text-brand-accent") Conóceme
-          a(href="#participa" class="bg-brand-accent text-white px-5 py-2 rounded-full") Trabajemos Juntos
+        div.hidden.md_flex.space-x-8.text-sm.font-medium.items-center
+          a(href="#conoceme" class="hover:text-brand-accent transition-colors") Conóceme
+          a(href="#trayectoria" class="hover:text-brand-accent transition-colors") Mi Trayectoria
+          a(href="#participa" class="bg-brand-accent text-white px-6 py-2 rounded-full hover:bg-green-700 transition-shadow shadow-sm") Trabajemos Juntos
 
+    //- HERO SECTION
     header.relative.h-screen.flex.items-center
       img(src="/images/benito_platicando_casual.png" class="absolute inset-0 w-full h-full object-cover z-0")
       div.absolute.inset-0.hero-overlay.z-10
       div.container.mx-auto.px-6.relative.z-20
         div.max-w-2xl
           span.badge Acapulqueño de Corazón
-          h1.text-6xl.font-bold.text-white.mb-6 El amor por nuestra tierra se demuestra #[span.text-brand-warm con acciones.]
+          h1.text-5xl.md_text-6xl.font-bold.text-white.mb-6.leading-tight El amor por nuestra tierra se demuestra #[span.text-brand-warm con acciones.]
+          p.text-xl.text-gray-200.mb-10.font-light Hola, soy Benito Juárez. Nací, crecí y me formé en este puerto espectacular. Hoy más que nunca, Acapulco nos necesita trabajando como una gran familia.
           a(href="#participa" class="bg-brand-accent text-white font-bold py-4 px-10 rounded-full inline-flex items-center gap-2 shadow-xl hover_scale-105 transition-transform")
             span Sumar esfuerzos
             i(data-lucide="arrow-right")
 
-    section#participa.py-24.bg-slate-50
+    //- SECCIÓN CONÓCEME (DE DÓNDE VENGO)
+    section#conoceme.py-24.bg-white
+      div.container.mx-auto.px-6.max-w-6xl
+        div.grid.grid-cols-1.lg_grid-cols-2.gap-16.items-center
+          div.relative
+            div.rounded-2xl.overflow-hidden.shadow-2xl
+              img(src="/images/benito_caminando_colonia.png" class="w-full h-auto")
+              div.absolute.bottom-0.left-0.right-0.bg-gradient-to-t.from-black_80.p-6
+                p.text-white.font-medium Caminando y escuchando a mi gente.
+          div
+            h2.text-4xl.font-bold.mb-8 De dónde vengo y hacia dónde voy
+            div.space-y-6.text-gray-600.leading-relaxed
+              p Mi historia es como la de muchos guerrerenses: forjada con esfuerzo, disciplina y el orgullo de vivir en uno de los lugares más hermosos del mundo.
+              p #[strong.text-brand-dark Mis Estudios:] Me preparé profesionalmente como administrador porque siempre creí que la organización y la eficiencia son las claves para salir adelante.
+              p #[strong.text-brand-dark Mi Pasión:] Más allá de una oficina, mi lugar favorito está en las calles. Disfruto caminar las colonias y platicar con los vecinos.
+            
+            div.grid.grid-cols-2.gap-4.mt-10.p-6.bg-brand-light.rounded-xl
+              div.flex.gap-3
+                i(data-lucide="book-open" class="text-brand-warm w-6 h-6")
+                div
+                  h4.font-bold.text-sm Formación Sólida
+                  p.text-xs.text-gray-500 Especialista en planeación.
+              div.flex.gap-3
+                i(data-lucide="heart" class="text-brand-warm w-6 h-6")
+                div
+                  h4.font-bold.text-sm Vocación Social
+                  p.text-xs.text-gray-500 Labor comunitaria.
+
+    //- SECCIÓN TRAYECTORIA (AMOR EN ACCIÓN)
+    section#trayectoria.py-24.bg-brand-dark.text-white
+      div.container.mx-auto.px-6.max-w-6xl.text-center
+        span.text-brand-warm.font-bold.uppercase.tracking-widest.text-sm Amor en Acción
+        h2.text-4xl.font-bold.mt-4.mb-16 Acapulco nos necesita activos
+        div.grid.grid-cols-1.md_grid-cols-2.gap-8
+          div.group.relative.h-80.rounded-2xl.overflow-hidden
+            img(src="/images/benito_otis_ayudando.png" class="absolute inset-0 w-full h-full object-cover transition-transform group-hover:scale-105")
+            div.absolute.inset-0.bg-gradient-to-t.from-black_90.p-8.flex.flex-col.justify-end.text-left
+              h3.text-2xl.font-bold Brigadas Solidarias
+              p.text-gray-300.text-sm En momentos críticos, nos unimos para llevar alimento y esperanza.
+          div.group.relative.h-80.rounded-2xl.overflow-hidden
+            img(src="/images/benito_platicando_casual.png" class="absolute inset-0 w-full h-full object-cover transition-transform group-hover:scale-105")
+            div.absolute.inset-0.bg-gradient-to-t.from-black_90.p-8.flex.flex-col.justify-end.text-left
+              h3.text-2xl.font-bold Construyendo Comunidad
+              p.text-gray-300.text-sm Organizando colonias para mantener nuestras calles limpias y seguras.
+
+    //- SECCIÓN PARTICIPA (EL FORMULARIO)
+    section#participa.py-24.bg-brand-light
       div.container.mx-auto.max-w-5xl
         div.bg-white.rounded-3xl.shadow-2xl.overflow-hidden.flex.flex-col.lg_row
           div.bg-brand-accent.p-12.lg_w-2_5.text-white
             h2.text-3xl.font-bold.mb-4 ¿Qué le duele a tu colonia?
-            p.text-green-50.font-light.mb-8 Ayúdame a identificar los problemas para buscar soluciones juntos.
-            ul.space-y-4
-              li.flex.items-center.gap-3: i(data-lucide="map-pin") Fugas de agua
-              li.flex.items-center.gap-3: i(data-lucide="trash-2") Recolección de basura
+            p.text-green-50.font-light.mb-12 Ayúdame a identificar los puntos críticos para buscar juntos la solución.
+            ul.space-y-6
+              li.flex.items-center.gap-4
+                div.bg-white_20.p-2.rounded-full: i(data-lucide="map-pin" class="w-5 h-5")
+                span Fuga de agua
+              li.flex.items-center.gap-4
+                div.bg-white_20.p-2.rounded-full: i(data-lucide="alert-triangle" class="w-5 h-5")
+                span Falta de recolección de basura
+              li.flex.items-center.gap-4
+                div.bg-white_20.p-2.rounded-full: i(data-lucide="lightbulb-off" class="w-5 h-5")
+                span Calles sin iluminación
+          
           div.p-12.lg_w-3_5
             form(action="/enviar-reporte" method="POST" id="formReporte")
               input(type="hidden" name="rubro" value="Reporte-Web-Ciudadano")
               div.space-y-4
                 div
-                  label.block.text-xs.font-bold.uppercase.mb-1 Nombre
-                  input(type="text" name="nombre" required class="input-field")
+                  label.label-form Nombre
+                  input(type="text" name="nombre" placeholder="¿Cómo te llamas?" required class="input-field")
                 div
-                  label.block.text-xs.font-bold.uppercase.mb-1 WhatsApp
-                  input(type="tel" name="whatsapp" id="whatsapp" required maxlength="10" class="input-field")
+                  label.label-form WhatsApp
+                  input(type="tel" name="whatsapp" id="whatsapp" placeholder="Tu número (10 dígitos)" required maxlength="10" class="input-field")
                 div.grid.grid-cols-2.gap-4
                   div
-                    label.block.text-xs.font-bold.uppercase.mb-1 CP
-                    input(type="text" name="cp" id="cp" required maxlength="5" class="input-field")
+                    label.label-form Código Postal
+                    input(type="text" name="cp" id="cp" placeholder="39300" required maxlength="5" class="input-field")
                   div
-                    label.block.text-xs.font-bold.uppercase.mb-1 Colonia
-                    select(name="colonia" required class="input-field")
+                    label.label-form Colonia
+                    select(name="colonia" required class="input-field text-gray-500")
                       option(value="" disabled selected) Seleccionar...
                       option(value="Renacimiento") Renacimiento
                       option(value="Zapata") Zapata
+                      option(value="Progreso") Progreso
                       option(value="Centro") Centro
                 div
-                  label.block.text-xs.font-bold.uppercase.mb-1 Problema
-                  textarea(name="problema" rows="3" required class="input-field")
+                  label.label-form ¿Qué le duele a tu colonia?
+                  textarea(name="problema" rows="3" placeholder="Cuéntame el problema principal..." required class="input-field")
                 button(type="submit" id="btnSubmit" disabled class="btn-submit") Enviar y Unir Fuerzas
+
+    footer.bg-white.py-12.text-center.border-t
+      p.font-bold.text-brand-dark Benito Juárez
+      p.text-gray-400.text-sm.mt-1 Con amor por Acapulco.
+
+    //- BOTÓN WHATSAPP
+    a(href="https://wa.me/527440000000" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover_scale-110 transition-transform")
+      svg(class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"): path(d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z")
 
     script(src="https://cdn.jsdelivr.net/npm/sweetalert2@11")
     script(src="/js/index.js")
