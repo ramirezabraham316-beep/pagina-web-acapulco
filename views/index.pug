@@ -1,0 +1,68 @@
+doctype html
+html(lang="es" class="scroll-smooth")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Benito Juárez - Acciones por Acapulco
+    script(src="https://cdn.tailwindcss.com")
+    script(src="https://unpkg.com/lucide@latest")
+    link(rel="stylesheet", href="/css/style.css")
+    script.
+      tailwind.config = { theme: { extend: { colors: { 'brand-dark': '#2D3748', 'brand-accent': '#3a815a', 'brand-warm': '#DD6B20' }}}}
+
+  body.text-brand-dark.antialiased
+    nav.fixed.w-full.z-50.bg-white_90.backdrop-blur-md.border-b.py-4
+      div.container.mx-auto.px-6.flex.justify-between.items-center
+        span.font-bold.text-2xl Benito #[span.font-light.text-brand-warm Juárez]
+        div.hidden.md_flex.space-x-8.text-sm.font-medium
+          a(href="#conoceme" class="hover:text-brand-accent") Conóceme
+          a(href="#participa" class="bg-brand-accent text-white px-5 py-2 rounded-full") Trabajemos Juntos
+
+    header.relative.h-screen.flex.items-center
+      img(src="/images/benito_platicando_casual.png" class="absolute inset-0 w-full h-full object-cover z-0")
+      div.absolute.inset-0.hero-overlay.z-10
+      div.container.mx-auto.px-6.relative.z-20
+        div.max-w-2xl
+          span.badge Acapulqueño de Corazón
+          h1.text-6xl.font-bold.text-white.mb-6 El amor por nuestra tierra se demuestra #[span.text-brand-warm con acciones.]
+          a(href="#participa" class="bg-brand-accent text-white font-bold py-4 px-10 rounded-full inline-flex items-center gap-2 shadow-xl hover_scale-105 transition-transform")
+            span Sumar esfuerzos
+            i(data-lucide="arrow-right")
+
+    section#participa.py-24.bg-slate-50
+      div.container.mx-auto.max-w-5xl
+        div.bg-white.rounded-3xl.shadow-2xl.overflow-hidden.flex.flex-col.lg_row
+          div.bg-brand-accent.p-12.lg_w-2_5.text-white
+            h2.text-3xl.font-bold.mb-4 ¿Qué le duele a tu colonia?
+            p.text-green-50.font-light.mb-8 Ayúdame a identificar los problemas para buscar soluciones juntos.
+            ul.space-y-4
+              li.flex.items-center.gap-3: i(data-lucide="map-pin") Fugas de agua
+              li.flex.items-center.gap-3: i(data-lucide="trash-2") Recolección de basura
+          div.p-12.lg_w-3_5
+            form(action="/enviar-reporte" method="POST" id="formReporte")
+              input(type="hidden" name="rubro" value="Reporte-Web-Ciudadano")
+              div.space-y-4
+                div
+                  label.block.text-xs.font-bold.uppercase.mb-1 Nombre
+                  input(type="text" name="nombre" required class="input-field")
+                div
+                  label.block.text-xs.font-bold.uppercase.mb-1 WhatsApp
+                  input(type="tel" name="whatsapp" id="whatsapp" required maxlength="10" class="input-field")
+                div.grid.grid-cols-2.gap-4
+                  div
+                    label.block.text-xs.font-bold.uppercase.mb-1 CP
+                    input(type="text" name="cp" id="cp" required maxlength="5" class="input-field")
+                  div
+                    label.block.text-xs.font-bold.uppercase.mb-1 Colonia
+                    select(name="colonia" required class="input-field")
+                      option(value="" disabled selected) Seleccionar...
+                      option(value="Renacimiento") Renacimiento
+                      option(value="Zapata") Zapata
+                      option(value="Centro") Centro
+                div
+                  label.block.text-xs.font-bold.uppercase.mb-1 Problema
+                  textarea(name="problema" rows="3" required class="input-field")
+                button(type="submit" id="btnSubmit" disabled class="btn-submit") Enviar y Unir Fuerzas
+
+    script(src="https://cdn.jsdelivr.net/npm/sweetalert2@11")
+    script(src="/js/index.js")

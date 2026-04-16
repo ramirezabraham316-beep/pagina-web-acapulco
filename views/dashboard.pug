@@ -1,0 +1,48 @@
+doctype html
+html(lang="es")
+  head
+    title Dashboard - Benito Juárez
+    script(src="https://cdn.tailwindcss.com")
+    script(src="https://cdn.jsdelivr.net/npm/chart.js")
+  body.bg-gray-50
+    nav.bg-slate-800.text-white.p-4.flex.justify-between.items-center
+      span.font-bold Dashboard Benito Juárez
+      a.bg-red-500.px-4.py-2.rounded.text-sm(href="/logout") Cerrar Sesión
+
+    div.container.mx-auto.py-10
+      div.grid.grid-cols-3.gap-6.mb-10
+        div.bg-white.p-6.rounded-xl.shadow-sm.border-l-4.border-blue-500
+          p.text-xs.font-bold.text-gray-400 TOTAL REPORTES
+          h3.text-3xl.font-bold= total
+        div.bg-white.p-6.rounded-xl.shadow-sm.border-l-4.border-green-500
+          p.text-xs.font-bold.text-gray-400 COLONIAS ACTIVAS
+          h3.text-3xl.font-bold= Object.keys(statsColonias).length
+        div.bg-white.p-6.rounded-xl.shadow-sm.border-l-4.border-orange-500
+          p.text-xs.font-bold.text-gray-400 RUBROS
+          h3.text-3xl.font-bold= Object.keys(statsRubros).length
+
+      div.grid.grid-cols-2.gap-8.mb-10
+        div.bg-white.p-6.rounded-xl.shadow-sm
+          h4.font-bold.mb-4 Por Rubro
+          canvas#chartRubros(data-stats=JSON.stringify(statsRubros))
+        div.bg-white.p-6.rounded-xl.shadow-sm
+          h4.font-bold.mb-4 Por Colonia
+          canvas#chartColonias(data-stats=JSON.stringify(statsColonias))
+
+      div.bg-white.rounded-xl.shadow-sm.overflow-hidden
+        table.w-full.text-left
+          thead.bg-gray-100.text-xs.font-bold
+            tr
+              th.p-4 Nombre
+              th.p-4 WhatsApp
+              th.p-4 Colonia
+              th.p-4 Problema
+          tbody
+            each r in reportes
+              tr.border-b.text-sm
+                td.p-4= r.nombre
+                td.p-4: a.text-green-600.font-bold(href=`https://wa.me/${r.whatsapp}` target="_blank")= r.whatsapp
+                td.p-4= r.colonia
+                td.p-4= r.problema
+
+    script(src="/js/dashboard-charts.js")
