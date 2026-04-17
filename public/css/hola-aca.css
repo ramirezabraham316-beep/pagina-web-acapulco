@@ -1,0 +1,52 @@
+.step-hidden { display: none; }
+
+#progress-bar { transition: width 0.5s ease-in-out; }
+
+/* Bordes redondeados gigantes como en la foto */
+.rounded-3xl { border-radius: 2rem; }
+
+/* Inputs con estilo exacto */
+.input-radar {
+    width: 100%;
+    padding: 1.3rem 1.3rem 1.3rem 3.5rem;
+    border: 2px solid #F1F5F9;
+    border-radius: 1.2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: #fff;
+    color: #0F172A;
+}
+
+.input-radar::placeholder { color: #94A3B8; }
+
+.input-radar:focus {
+    border-color: #00B8D4;
+    box-shadow: 0 10px 20px rgba(0, 184, 212, 0.1);
+    outline: none;
+}
+
+/* Tarjetas de Misión */
+.bg-aca-bg { background-color: #F8FAFC; }
+
+.category-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    border: 2px solid #F1F5F9;
+    border-radius: 1.5rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.category-btn:hover {
+    border-color: #00B8D4;
+    background-color: #F0FDFF;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 184, 212, 0.1);
+}
+
+.category-btn i { width: 2.5rem; height: 2.5rem; }
+.category-btn span { font-size: 0.8rem; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.5px; }

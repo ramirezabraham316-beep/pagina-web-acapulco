@@ -28,44 +28,49 @@
     letter-spacing: 0.05em;
 }
 
+/* ... (mantener el resto de tu CSS) */
+
 .input-field {
     width: 100%;
-    padding: 0.75rem 1rem;
-    background: #F7FAFC;
-    border: 1px solid #E2E8F0;
+    padding: 0.85rem 1rem;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0; /* Borde más visible */
     border-radius: 0.75rem;
     outline: none;
     font-size: 0.95rem;
-    transition: all 0.2s;
+    transition: all 0.3s ease;
 }
 
 .input-field:focus {
     border-color: #3a815a;
-    box-shadow: 0 0 0 3px rgba(58, 129, 90, 0.1);
     background: white;
+    box-shadow: 0 0 0 4px rgba(58, 129, 90, 0.05);
 }
 
-/* Botón de Enviar */
+/* Botón de Enviar mejorado */
 .btn-submit {
     width: 100%;
     padding: 1.25rem;
-    background: #CBD5E0;
-    color: #718096;
+    background: #e2e8f0;
+    color: #94a3b8;
     font-weight: 800;
     border-radius: 1rem;
-    transition: all 0.3s;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     margin-top: 1rem;
     border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
+/* Esta clase se añade por JS cuando el form es válido */
 .btn-submit-active {
-    background: #2D3748 !important;
+    background: #DD6B20 !important; /* Color Naranja */
     color: white !important;
     cursor: pointer !important;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 15px -3px rgba(221, 107, 32, 0.3);
 }
 
 .btn-submit-active:hover {
-    background: #DD6B20 !important;
     transform: translateY(-2px);
+    filter: brightness(1.1);
 }

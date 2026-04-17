@@ -23,10 +23,21 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/', (req, res) => res.render('index'));
 
 app.post('/enviar-reporte', async (req, res) => {
-    const { nombre, whatsapp, cp, colonia, problema, rubro } = req.body;
+    // 1. Extraemos 'seccion' del formulario
+    const { nombre, whatsapp, cp, colonia, problema, rubro, seccion } = req.body;
+
     const { error } = await supabase
         .from('reportes_colonias')
-        .insert([{ nombre, whatsapp, codigo_postal: cp, colonia, problema, rubro }]);
+        .insert([{ 
+            nombre, 
+            whatsapp, 
+            codigo_postal: cp, 
+            colonia, 
+            problema, 
+            rubro,
+            // 2. Mapeamos 'seccion' a la columna de la base de datos
+            seccion_electoral: seccion 
+        }]);
     
     if (error) {
         console.error("Error Supabase:", error);
@@ -35,8 +46,30 @@ app.post('/enviar-reporte', async (req, res) => {
     res.redirect('/?status=success');
 });
 
+app.post('/enviar-reporte-radar', async (req, res) => {
+    const { cp, colonia, problema, whatsapp, seccion, nombre, rubro } = req.body;
+
+    const { data, error } = await supabase
+        .from('reportes_colonias')
+        .insert([
+            { 
+                codigo_postal: cp, 
+                colonia, 
+                problema, 
+                whatsapp, 
+                seccion_electoral: seccion, 
+                nombre, 
+                rubro 
+            }
+        ]);
+
+    if (error) return res.status(500).json({ success: false, message: error.message });
+    res.json({ success: true });
+});
+
 // --- LOGIN ---
 app.get('/login', (req, res) => res.render('login'));
+app.get('/hola-aca', (req, res) => res.render('hola-aca'));
 
 app.post('/auth', async (req, res) => {
     const { email, password } = req.body;
